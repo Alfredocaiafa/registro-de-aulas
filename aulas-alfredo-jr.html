@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Alfredo Jr. — Registro de Aulas</title>
+<style>
+  :root{
+    --ink:#141310;
+    --ink-2:#1E1C18;
+    --gold:#C9A227;
+    --gold-soft:#E7C765;
+    --gold-dim:#8A7326;
+    --paper:#F6F3EC;
+    --paper-2:#EDE9DE;
+    --line:#DCD6C6;
+    --text:#242017;
+    --text-soft:#6E6656;
+    --danger:#9C3B2E;
+    --shadow: 0 2px 4px rgba(20,19,16,0.10), 0 8px 20px rgba(20,19,16,0.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0; background:var(--ink);}
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .display{
+    font-family: 'Arial Narrow', 'Helvetica Neue Condensed', Helvetica, Arial, sans-serif;
+    font-weight:800;
+    letter-spacing:0.5px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: radial-gradient(120% 140% at 50% -10%, #24211a 0%, var(--ink) 55%, #0d0c0a 100%);
+    padding: calc(env(safe-area-inset-top) + 22px) 20px 26px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:4px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+  }
+  .badge{
+    width:64px; height:64px;
+    margin:0 auto 10px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #2a2620, #141310 70%);
+    border:1.5px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.08), 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .badge span{
+    font-family: 'Arial Narrow', Helvetica, Arial, sans-serif;
+    font-weight:900;
+    font-size:24px;
+    color: var(--gold-soft);
+    letter-spacing:-1px;
+  }
+  .hero h1{
+    margin:0;
+    font-size:15px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color: var(--gold-soft);
+  }
+  .hero .tag{
+    margin-top:2px;
+    font-size:10.5px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:#948a6f;
+  }
+  .hero .section-title{
+    margin-top:16px;
+    font-size:22px;
+    color:#F3EFE2;
+  }
+  .hero .date{
+    margin-top:3px;
+    font-size:12.5px;
+    color:#9C927A;
+  }
+
+  /* ---------- HELP BANNER ---------- */
+  .help{
+    margin: 14px 16px 0;
+    background: #FCF6E4;
+    border:1px solid #E9DCA8;
+    border-radius:12px;
+    padding: 12px 14px;
+    font-size:12.5px;
+    line-height:1.5;
+    color:#5B4E1E;
+    display:none;
+  }
+  .help.show{ display:block; }
+  .help b{ display:block; margin-bottom:3px; font-size:13px; }
+  .help button{
+    margin-top:8px;
+    background:#5B4E1E;
+    color:#FCF6E4;
+    border:none;
+    border-radius:8px;
+    padding:7px 12px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  /* ---------- ADD BAR ---------- */
+  .addbar{
+    margin: 16px 16px 4px;
+    display:flex;
+    gap:8px;
+  }
+  .addbar input{
+    flex:1; min-width:0;
+    font-size:16px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    outline:none;
+  }
+  .addbar input:focus{ border-color: var(--gold); }
+  .addbar button{
+    font-weight:700; font-size:14px;
+    background: var(--ink);
+    color: var(--gold-soft);
+    border:none;
+    border-radius:10px;
+    padding: 0 16px;
+    cursor:pointer;
+  }
+  .addbar button:active{ transform: scale(0.97); }
+
+  main{ padding: 10px 14px 30px; }
+
+  .empty{
+    margin: 44px 18px;
+    text-align:center;
+    color: var(--text-soft);
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  ul.roster{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+
+  .card{
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    border: 1px solid rgba(20,19,16,0.05);
+  }
+  .card-top{
+    padding: 14px 14px 10px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .name{
+    font-size:18px;
+    font-weight:800;
+    color: var(--text);
+  }
+  .subline{
+    font-size:12px;
+    color: var(--text-soft);
+    margin-top:2px;
+  }
+  .kebab{
+    display:flex; gap:6px;
+  }
+  .kebab button{
+    border:none; background: var(--paper-2);
+    color: var(--text-soft);
+    width:32px; height:32px;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .kebab button.danger{ color: var(--danger); }
+  .kebab button:active{ background: var(--line); }
+
+  .punchrow{
+    padding: 2px 14px 12px;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .punch{
+    width:30px; height:30px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:8.5px;
+    font-weight:700;
+    background: var(--paper);
+    color: var(--text-soft);
+    border: 1.5px dashed var(--line);
+    position:relative;
+    flex-shrink:0;
+  }
+  .punch.filled{
+    background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 75%);
+    border: 1.5px solid var(--gold-dim);
+    color: #3A2E08;
+  }
+  .punch .rm{
+    position:absolute;
+    top:-5px; right:-5px;
+    width:15px; height:15px;
+    border-radius:50%;
+    background: var(--danger);
+    color:#fff;
+    font-size:9px;
+    line-height:15px;
+    text-align:center;
+    display:none;
+  }
+  .punch.filled.editing .rm{ display:block; }
+
+  .register-btn{
+    width:100%;
+    border:none;
+    background: var(--ink);
+    color: var(--gold-soft);
+    font-size:14.5px;
+    font-weight:700;
+    padding:13px 0;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .register-btn:active{ background:#0d0c0a; }
+  .register-btn .n{
+    background: rgba(231,199,101,0.15);
+    color: var(--gold-soft);
+    border-radius:999px;
+    padding:2px 9px;
+    font-size:12px;
+  }
+
+  .confirm-del{
+    padding: 12px 14px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+    font-size:13px;
+    background:#FBF3EF;
+  }
+  .confirm-del .btns{ display:flex; gap:8px; }
+  .confirm-del button{
+    border:none; border-radius:8px;
+    padding:8px 12px; font-size:12px; font-weight:700;
+    cursor:pointer;
+  }
+  .confirm-del .yes{ background: var(--danger); color:#fff; }
+  .confirm-del .no{ background: var(--paper-2); color: var(--text); }
+
+  .totalbar{
+    margin: 16px 6px 0;
+    font-size:12px;
+    color:#B7ABE8; /* overridden below */
+  }
+  .footerbar{
+    margin: 18px 4px 0;
+    font-size:12px;
+    color:#9C927A;
+    text-align:center;
+  }
+
+  /* ---------- BACKUP ---------- */
+  .backup{
+    margin: 24px 16px 4px;
+    display:flex;
+    gap:8px;
+  }
+  .backup button{
+    flex:1;
+    border: 1.5px solid var(--line);
+    background:#fff;
+    color: var(--text-soft);
+    border-radius:10px;
+    font-size:12.5px;
+    font-weight:600;
+    padding:10px 0;
+    cursor:pointer;
+  }
+  .backup button:active{ background: var(--paper-2); }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom: calc(env(safe-area-inset-bottom) + 18px);
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--gold-soft);
+    font-size:13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity:0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events:none;
+    z-index:20;
+    white-space:nowrap;
+    max-width: 90vw;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+  input[type=file]{ display:none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge"><span>AJ</span></div>
+  <h1>Alfredo Jr.</h1>
+  <div class="tag">Personal Trainer</div>
+  <div class="section-title display">Cartão de Aulas</div>
+  <div class="date" id="dateLabel"></div>
+</div>
+
+<div class="help" id="helpBanner">
+  <b>Dica: deixe fixo na tela inicial</b>
+  Toque no ícone de compartilhar do Safari (□ com seta pra cima) e escolha "Adicionar à Tela de Início". Assim você sempre abre pelo mesmo lugar e seus dados continuam salvos.
+  <button id="helpDismiss">Entendi</button>
+</div>
+
+<div class="addbar">
+  <input id="nameInput" type="text" placeholder="Nome do aluno" autocomplete="off" />
+  <button id="addBtn">Adicionar</button>
+</div>
+
+<main>
+  <div id="loading" class="empty">Carregando...</div>
+  <ul class="roster" id="roster" style="display:none;"></ul>
+  <div class="empty" id="emptyState" style="display:none;">
+    Nenhum aluno ainda.<br>Adicione um nome acima pra começar.
+  </div>
+  <div class="footerbar" id="totalBar" style="display:none;"></div>
+
+  <div class="backup">
+    <button id="exportBtn">⬇ Exportar backup</button>
+    <button id="importBtn">⬆ Importar backup</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json" />
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'alfredo_jr_roster_v1';
+  var students = [];
+  var loaded = false;
+  var confirmingDeleteId = null;
+  var punchEditingId = null;
+
+  var rosterEl = document.getElementById('roster');
+  var emptyEl = document.getElementById('emptyState');
+  var loadingEl = document.getElementById('loading');
+  var totalBarEl = document.getElementById('totalBar');
+  var nameInput = document.getElementById('nameInput');
+  var addBtn = document.getElementById('addBtn');
+  var toastEl = document.getElementById('toast');
+  var helpBanner = document.getElementById('helpBanner');
+  var helpDismiss = document.getElementById('helpDismiss');
+  var exportBtn = document.getElementById('exportBtn');
+  var importBtn = document.getElementById('importBtn');
+  var importFile = document.getElementById('importFile');
+
+  document.getElementById('dateLabel').textContent = capitalize(
+    new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
+  );
+
+  function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function uid(){ return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function fmtShort(iso){
+    var p = iso.split('-');
+    return p[2] + '/' + p[1];
+  }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 1500);
+  }
+
+  var storageWorks = true;
+
+  function finishLoading(){
+    if(loaded) return;
+    loaded = true;
+    try{ loadingEl.style.display = 'none'; }catch(e){}
+    try{ render(); }catch(e){}
+  }
+
+  function loadData(){
+    try{
+      var raw = null;
+      try{ raw = localStorage.getItem(STORAGE_KEY); }
+      catch(e){ storageWorks = false; }
+      students = raw ? JSON.parse(raw) : [];
+      students.forEach(function(s){
+        if(!Array.isArray(s.dates)) s.dates = [];
+      });
+    }catch(e){
+      students = [];
+    }
+
+    var seenHelp = false;
+    try{ seenHelp = localStorage.getItem('alfredo_jr_help_seen') === '1'; }catch(e){}
+    if(!seenHelp || !storageWorks){ helpBanner.classList.add('show'); }
+    if(!storageWorks){
+      helpBanner.querySelector('b').textContent = 'Atenção: este modo não salva os dados';
+    }
+
+    finishLoading();
+  }
+
+  function saveData(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+    }catch(e){
+      storageWorks = false;
+      showToast('Atenção: não consegui salvar neste modo de abertura');
+    }
+  }
+
+  // Failsafe: no matter what goes wrong above, never leave the screen stuck loading
+  setTimeout(finishLoading, 1200);
+  window.addEventListener('error', function(){ finishLoading(); });
+
+  helpDismiss.addEventListener('click', function(){
+    helpBanner.classList.remove('show');
+    try{ localStorage.setItem('alfredo_jr_help_seen', '1'); }catch(e){}
+  });
+
+  // save proactively whenever the tab loses focus / closes, as a safety net
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden'){ saveData(); } });
+  window.addEventListener('pagehide', saveData);
+
+  function render(){
+    if(!loaded) return;
+    if(students.length === 0){
+      rosterEl.style.display = 'none';
+      totalBarEl.style.display = 'none';
+      emptyEl.style.display = 'block';
+      return;
+    }
+    emptyEl.style.display = 'none';
+    rosterEl.style.display = 'flex';
+    totalBarEl.style.display = 'block';
+
+    rosterEl.innerHTML = '';
+    var totalLessons = 0;
+
+    students.forEach(function(student){
+      totalLessons += student.dates.length;
+      var li = document.createElement('li');
+      li.className = 'card';
+
+      var last = student.dates.length ? student.dates[student.dates.length-1] : null;
+      var lastLabel = last ? (last === todayISO() ? 'hoje' : fmtShort(last)) : '—';
+
+      var top =
+        '<div class="card-top">' +
+          '<div>' +
+            '<div class="name">'+escapeHTML(student.name)+'</div>' +
+            '<div class="subline">'+student.dates.length+(student.dates.length===1?' aula':' aulas')+' · última: '+lastLabel+'</div>' +
+          '</div>' +
+          '<div class="kebab">' +
+            '<button data-action="edit-punches" data-id="'+student.id+'" title="Editar histórico">✎</button>' +
+            '<button class="danger" data-action="delete" data-id="'+student.id+'" title="Excluir aluno">🗑</button>' +
+          '</div>' +
+        '</div>';
+
+      if(confirmingDeleteId === student.id){
+        li.innerHTML = top +
+          '<div class="confirm-del">' +
+            '<span>Excluir '+escapeHTML(student.name)+' e todo o histórico?</span>' +
+            '<div class="btns">' +
+              '<button class="yes" data-action="confirm-yes" data-id="'+student.id+'">Excluir</button>' +
+              '<button class="no" data-action="confirm-no" data-id="'+student.id+'">Cancelar</button>' +
+            '</div>' +
+          '</div>';
+        rosterEl.appendChild(li);
+        return;
+      }
+
+      var editing = punchEditingId === student.id;
+      var punches = '<div class="punchrow">';
+      student.dates.forEach(function(d, idx){
+        punches += '<div class="punch filled'+(editing?' editing':'')+'" data-action="'+(editing?'rm-punch':'')+'" data-id="'+student.id+'" data-idx="'+idx+'">' +
+          fmtShort(d) +
+          (editing ? '<span class="rm">×</span>' : '') +
+          '</div>';
+      });
+      punches += '</div>';
+
+      var btn = '<button class="register-btn" data-action="add-punch" data-id="'+student.id+'">Registrar aula de hoje <span class="n">'+student.dates.length+'</span></button>';
+
+      li.innerHTML = top + punches + btn;
+      rosterEl.appendChild(li);
+    });
+
+    totalBarEl.textContent = students.length + (students.length===1 ? ' aluno' : ' alunos') + ' · ' + totalLessons + ' aulas no total';
+  }
+
+  function escapeHTML(s){
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function addStudent(){
+    var name = nameInput.value.trim();
+    if(!name) return;
+    students.push({ id: uid(), name: name, dates: [] });
+    nameInput.value = '';
+    saveData();
+    render();
+    showToast('Aluno adicionado');
+  }
+
+  addBtn.addEventListener('click', addStudent);
+  nameInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ addStudent(); } });
+
+  rosterEl.addEventListener('click', function(e){
+    var target = e.target.closest('[data-action]');
+    if(!target || !target.getAttribute('data-action')) return;
+    var action = target.getAttribute('data-action');
+    var id = target.getAttribute('data-id');
+    var student = students.find(function(s){ return s.id === id; });
+
+    if(action === 'add-punch'){
+      if(!student) return;
+      student.dates.push(todayISO());
+      saveData();
+      render();
+      showToast(student.name + ': aula registrada');
+    } else if(action === 'edit-punches'){
+      punchEditingId = (punchEditingId === id) ? null : id;
+      render();
+    } else if(action === 'rm-punch'){
+      if(!student) return;
+      var idx = parseInt(target.getAttribute('data-idx'), 10);
+      student.dates.splice(idx, 1);
+      saveData();
+      render();
+    } else if(action === 'delete'){
+      confirmingDeleteId = id;
+      render();
+    } else if(action === 'confirm-yes'){
+      students = students.filter(function(s){ return s.id !== id; });
+      confirmingDeleteId = null;
+      saveData();
+      render();
+      showToast('Aluno removido');
+    } else if(action === 'confirm-no'){
+      confirmingDeleteId = null;
+      render();
+    }
+  });
+
+  // ---------- Backup: export / import ----------
+  exportBtn.addEventListener('click', function(){
+    try{
+      var data = JSON.stringify({ students: students, exportedAt: new Date().toISOString() }, null, 2);
+      var blob = new Blob([data], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var stamp = todayISO();
+      a.href = url;
+      a.download = 'backup-aulas-alfredo-jr-' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      showToast('Backup baixado');
+    }catch(e){
+      showToast('Não foi possível exportar');
+    }
+  });
+
+  importBtn.addEventListener('click', function(){ importFile.click(); });
+  importFile.addEventListener('change', function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      try{
+        var parsed = JSON.parse(ev.target.result);
+        var incoming = Array.isArray(parsed) ? parsed : parsed.students;
+        if(!Array.isArray(incoming)) throw new Error('formato inválido');
+        incoming.forEach(function(s){ if(!Array.isArray(s.dates)) s.dates = []; if(!s.id) s.id = uid(); });
+        students = incoming;
+        saveData();
+        render();
+        showToast('Backup importado');
+      }catch(err){
+        showToast('Arquivo inválido');
+      }
+      importFile.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  loadData();
+})();
+</script>
+</body>
+</html>
